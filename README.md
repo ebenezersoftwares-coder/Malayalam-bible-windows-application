@@ -24,20 +24,8 @@ Follow the steps below to compile for multiple target architectures.
 1. **Clone the repository**
    ```bash
    git clone https://github.com/yourusername/MalayalamBible.git
-   cd MalayalamBible
-
-
-
-
-
-
-
-Today
-You said
-
-Malayaalam-bible-windows-application
-Copilot said
-You can download Malayalam Bible apps for Windows directly from the Microsoft Store. The most popular options are free, offline-capable, and include both the Old and New Testaments in Malayalam.
+cd MalayalamBible
+   You can download Malayalam Bible apps for Windows directly from the Microsoft Store. The most popular options are free, offline-capable, and include both the Old and New Testaments in Malayalam.
 
 📖 Top Malayalam Bible Windows Applications
 1. Malayalam Bible സത്യവേദപുസ്തകം (JD Books)
