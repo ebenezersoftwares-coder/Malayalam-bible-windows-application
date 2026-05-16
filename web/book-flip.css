@@ -1,0 +1,135 @@
+/* ==========================================================================
+   CHAPTER 3D ROLL EFFECT STYLES (WinUI 3 Inspired - Vertical Roll)
+   ========================================================================== */
+
+#verse-scroll-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* Prevent default scroll during animation */
+}
+
+.slide-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    perspective: 1500px;
+    /* Enable 3D space */
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    /* Scroller is now on the slide itself */
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    background: var(--bg-content);
+    opacity: 0;
+    /* Fade slide but keep overflow static */
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    /* Fade scroller in/out gently */
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.slide-content {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.4, 0.0, 0.2, 1), opacity 0.7s ease;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    opacity: 0;
+}
+
+.slide.active .slide-content {
+    transform: rotateY(0deg) translateX(0);
+    opacity: 1;
+}
+
+.slide.prev .slide-content {
+    transform: rotateY(-90deg) translateX(-50%);
+    opacity: 0;
+}
+
+.slide.next .slide-content {
+    transform: rotateY(90deg) translateX(50%);
+    opacity: 0;
+}
+
+/* Custom Scrollbar for Slides - Visible but Thin */
+.slide::-webkit-scrollbar {
+    width: 6px;
+}
+
+.slide::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.slide::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+}
+
+.slide::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-blue);
+}
+
+/* For Firefox */
+.slide {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+/* Dark mode scrollbar */
+@media (prefers-color-scheme: dark) {
+    .slide::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .slide::-webkit-scrollbar-thumb:hover {
+        background: var(--accent-blue);
+    }
+
+    .slide {
+        scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+}
+
+/* Dots for pagination (if user wants them, we can add) */
+.slide-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.dot.active {
+    background: var(--accent-blue);
+    transform: scale(1.1);
+}

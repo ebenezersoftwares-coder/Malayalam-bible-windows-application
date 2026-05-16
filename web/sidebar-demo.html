@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Sidebar Components Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sidebar-modern.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            background: var(--bg-app);
+            font-family: var(--font-ui);
+        }
+
+        .demo-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--bg-sidebar);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-section {
+            margin-bottom: 32px;
+        }
+
+        .demo-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .demo-item {
+            margin-bottom: 16px;
+        }
+
+        .demo-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="demo-container">
+        <h1 style="text-align: center; color: var(--accent-blue); margin-bottom: 32px;">
+            Modern Sidebar Components
+        </h1>
+
+        <!-- Search Bar Demo -->
+        <div class="demo-section">
+            <div class="demo-title">🔍 Search Bar</div>
+
+            <div class="search-input-wrapper">
+                <div class="search-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </div>
+                <input type="text" class="search-input" placeholder="Search verses...">
+                <button class="search-clear-btn">×</button>
+            </div>
+        </div>
+
+        <!-- Search Results Demo -->
+        <div class="demo-section">
+            <div class="demo-title">📋 Search Results</div>
+
+            <div class="search-result-item">
+                <span class="search-result-ref">John 3:16</span>
+                <div class="search-result-text">
+                    For God so <span class="search-highlight">loved</span> the world that he gave his one and only
+                    Son...
+                </div>
+            </div>
+
+            <div class="search-result-item">
+                <span class="search-result-ref">1 Corinthians 13:4</span>
+                <div class="search-result-text">
+                    <span class="search-highlight">Love</span> is patient, <span class="search-highlight">love</span> is
+                    kind...
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons Demo -->
+        <div class="demo-section">
+            <div class="demo-title">🎯 Action Buttons</div>
+
+            <div class="demo-item">
+                <div class="demo-label">Primary Button</div>
+                <button class="sidebar-action-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                    </svg>
+                    Add Bookmark
+                </button>
+            </div>
+
+            <div class="demo-item">
+                <div class="demo-label">Secondary Button</div>
+                <button class="sidebar-action-btn sidebar-secondary-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                    Clear All
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Header Demo -->
+        <div class="demo-section">
+            <div class="demo-title">📌 Panel Headers</div>
+
+            <div class="panel-header-with-icon">
+                <div class="panel-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                    </svg>
+                </div>
+                <div class="panel-title-text">Bookmarks</div>
+                <div class="stats-badge">12</div>
+            </div>
+
+            <div class="panel-header-with-icon">
+                <div class="panel-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                </div>
+                <div class="panel-title-text">History</div>
+                <div class="stats-badge">45</div>
+            </div>
+        </div>
+
+        <!-- Info Box Demo -->
+        <div class="demo-section">
+            <div class="demo-title">💡 Info Box</div>
+
+            <div class="panel-info-box">
+                <p>Tip: Use the search bar to quickly find any verse in the Bible. Results will highlight your search
+                    terms.</p>
+            </div>
+        </div>
+
+        <!-- Loading State Demo -->
+        <div class="demo-section">
+            <div class="demo-title">⏳ Loading State</div>
+
+            <div class="panel-loading">
+                <div class="panel-spinner"></div>
+                <div class="panel-loading-text">Loading...</div>
+            </div>
+        </div>
+
+        <!-- Divider Demo -->
+        <div class="demo-section">
+            <div class="demo-title">➖ Divider</div>
+            <div class="panel-divider"></div>
+        </div>
+
+        <!-- Theme Switcher -->
+        <div class="demo-section">
+            <div class="demo-title">🎨 Theme Switcher</div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                <button onclick="document.documentElement.setAttribute('data-theme', 'light')"
+                    style="padding: 8px; border-radius: 8px; border: 1px solid var(--border-light); background: #faf8f3; cursor: pointer;">
+                    Light
+                </button>
+                <button onclick="document.documentElement.setAttribute('data-theme', 'dark')"
+                    style="padding: 8px; border-radius: 8px; border: 1px solid var(--border-light); background: #1a1a1c; color: white; cursor: pointer;">
+                    Dark
+                </button>
+                <button onclick="document.documentElement.setAttribute('data-theme', 'pink')"
+                    style="padding: 8px; border-radius: 8px; border: 1px solid var(--border-light); background: #fff0f5; cursor: pointer;">
+                    Pink
+                </button>
+                <button onclick="document.documentElement.setAttribute('data-theme', 'blue')"
+                    style="padding: 8px; border-radius: 8px; border: 1px solid var(--border-light); background: #eef5ff; cursor: pointer;">
+                    Blue
+                </button>
+                <button onclick="document.documentElement.setAttribute('data-theme', 'meroon')"
+                    style="padding: 8px; border-radius: 8px; border: 1px solid var(--border-light); background: #f8f1f1; cursor: pointer;">
+                    Maroon
+                </button>
+                <button onclick="document.documentElement.setAttribute('data-theme', 'violet')"
+                    style="padding: 8px; border-radius: 8px; border: 1px solid var(--border-light); background: #f5f0f9; cursor: pointer;">
+                    Violet
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Demo: Show clear button when typing
+        const searchInput = document.querySelector('.search-input');
+        const clearBtn = document.querySelector('.search-clear-btn');
+
+        searchInput.addEventListener('input', (e) => {
+            clearBtn.style.display = e.target.value ? 'flex' : 'none';
+        });
+
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            clearBtn.style.display = 'none';
+            searchInput.focus();
+        });
+
+        // Apply saved theme or default to light
+        const savedTheme = localStorage.getItem('bible_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</body>
+
+</html>

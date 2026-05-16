@@ -1,0 +1,272 @@
+/* ==========================================================================
+   CLASSIC BOOK VIEW STYLES
+   ========================================================================== */
+
+.book-view-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(40px) saturate(150%);
+    -webkit-backdrop-filter: blur(40px) saturate(150%);
+    z-index: 6000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.book-view-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.book-view-container {
+    width: 100%;
+    max-width: 1400px;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    background: var(--bg-content);
+    border-radius: 20px;
+    box-shadow: var(--shadow-glass);
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+    animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.book-view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-sidebar);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.book-view-header h3 {
+    font-family: var(--font-malayalam), var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.book-display-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0 80px;
+}
+
+.book-inner {
+    position: relative;
+    display: flex;
+    width: 900px;
+    height: 600px;
+    background: var(--bg-app);
+    border-radius: 4px;
+    perspective: 2000px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.page {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    background: var(--bg-content);
+    padding: 40px 50px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.left-page {
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 4px 0 0 4px;
+    box-shadow: inset -30px 0 50px -20px rgba(0, 0, 0, 0.1);
+}
+
+.right-page {
+    border-left: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 0 4px 4px 0;
+    box-shadow: inset 30px 0 50px -20px rgba(0, 0, 0, 0.1);
+}
+
+.page-content {
+    flex: 1;
+    overflow: hidden;
+    /* No scrollbars in book mode */
+    font-family: var(--font-malayalam), 'Inter', serif;
+    color: var(--text-primary);
+    line-height: 1.8;
+    font-size: 15px;
+    padding-bottom: 20px;
+}
+
+.page-content h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 10px;
+    color: var(--accent-blue);
+}
+
+.page-number {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.paper-texture {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+.book-spine {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.1), transparent, rgba(0, 0, 0, 0.1));
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+/* Flipping Animation Classes */
+.flipping-page {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: var(--bg-content);
+    z-index: 20;
+    display: none;
+    transform-origin: left;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.flipping-page.flip-next {
+    display: block;
+    animation: pageFlipNext 0.6s ease-in-out forwards;
+}
+
+.flipping-page.flip-prev {
+    display: block;
+    left: 50%;
+    transform-origin: left;
+    animation: pageFlipPrev 0.6s ease-in-out forwards;
+}
+
+@keyframes pageFlipNext {
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateY(-180deg);
+    }
+}
+
+@keyframes pageFlipPrev {
+    0% {
+        transform: rotateY(-180deg);
+    }
+
+    100% {
+        transform: rotateY(0deg);
+    }
+}
+
+/* Nav Buttons */
+.book-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 100;
+}
+
+.book-nav-btn:hover:not(:disabled) {
+    background: var(--accent-blue-hover);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.book-nav-btn:active:not(:disabled) {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.book-nav-btn:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+}
+
+.book-nav-btn.prev {
+    left: 0;
+}
+
+.book-nav-btn.next {
+    right: 0;
+}
+
+/* No custom scrollbars needed since overflow is hidden */
+
+/* Close button styling */
+.close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: none;
+    background: #ff3b30 !important;
+    color: white !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(255, 59, 48, 0.3);
+}
+
+.close-btn:hover {
+    background: #ff453a !important;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(255, 59, 48, 0.4);
+}
+
+.close-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+@media (max-width: 1000px) {
+    .book-inner {
+        width: 100%;
+        max-width: 800px;
+    }
+}

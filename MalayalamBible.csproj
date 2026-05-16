@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<Platforms>x86;x64;ARM64</Platforms>
+
+		<!-- ✅ EXE ICON (MUST BE HERE) -->
+		<ApplicationIcon>Assets\MalayalamBible.ico</ApplicationIcon>
+	</PropertyGroup>
+
+	<!-- ✅ WebView2 (ONLY ONCE) -->
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2420.47" />
+	</ItemGroup>
+
+	<!-- ✅ Ensure assets are packaged -->
+	<ItemGroup>
+		<Content Include="Assets\MalayalamBible.ico">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="Assets\**\*">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="web\**\*">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+</Project>
